@@ -1,3 +1,1 @@
-Sidebar
-text
-here
+# Examples

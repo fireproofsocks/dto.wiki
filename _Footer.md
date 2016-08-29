@@ -1,1 +1,1 @@
-Custom footer text here
+By Fireproof Socks
