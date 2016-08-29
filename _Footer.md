@@ -1,1 +1,1 @@
-By Fireproof Socks
+Suggestions for improving this Wiki?  File an [issue](https://github.com/fireproofsocks/dto/issues) or fork the repo: `https://github.com/fireproofsocks/dto.wiki.git`
