@@ -1,7 +1,7 @@
 # Pages
 
 - [Getting Started](Home)
-- [Data Types](DataTypes)
+- [Data Types](Data_Types)
 - [Meta Data](Meta_Data)
 - [Child DTOs](Child_DTOs)
 - [Ambiguous Hashes](Ambiguous)
