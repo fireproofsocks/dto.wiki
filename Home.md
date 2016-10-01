@@ -340,4 +340,6 @@ You can explicitly define the data type to be used for each property in the `$me
 
 # Next
 
+Is this making sense?  Learn about [Meta Data] to see how you can further refine your objects and their properties.
+
 Still not sure about DTOs?  Check out the [FAQ Page](FAQ) to clear up any questions you may have.

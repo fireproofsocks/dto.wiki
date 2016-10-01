@@ -1,9 +1,53 @@
 # Meta Data
 
+
+## Verbose Equivalence 
+
+As you may have gleaned from the [Getting Started](Home) page, the default values you provide to your `$template` array will trigger your DTO to filter values to that type.  This happens because the DTO class will automatically generate meta data about your template properties if none exists.  
+
+In other words, this:
+
 ```
 <?php
-class MyDto extends \Dto\Dto
+class Book extends \Dto\Dto
 {
-    protected $meta = [];
+    protected $template = [
+        'title' => 'Default Title Here',
+        'pages' => 0,
+        'hardcover' => true
+    ];
 }
 ```
+
+Is really equivalent to this:
+
+```
+<?php
+class Book extends \Dto\Dto
+{
+    protected $template = [
+        'title' => 'Default Title Here',        
+        'pages' => 0,                           
+        'hardcover' => true                     
+    ];
+    
+    protected $meta = [
+        'title' => [
+            'type' => 'scalar'                  // or string
+        ],
+        'pages' => [
+            'type' => 'integer'
+        ],                           
+        'hardcover' => [
+            'type' => 'boolean'
+        ]
+    ];
+}
+```
+
+## Meta Definitions Use Dot Notation
+
+One thing 
+
+
+## Enum Fields: Choosing from a list of Values

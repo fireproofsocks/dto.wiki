@@ -1,15 +1,7 @@
-# Data Template
-
-```
-<?php
-class MyDto extends \Dto\Dto
-{
-    protected $template = [];
-}
-```
+# Data Types
 
 
-## Defining your Own DTO Templates
+## Defining your Own Meta
  
 Loosely typed (just like PHP and JSON):
  
