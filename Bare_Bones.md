@@ -1,5 +1,3 @@
-# Bare Bones
-
 This page is for the people out there who do not want to define their own classes.  It's for the people who want to squeeze every drop of functionality out of the DTO class without having to extend it.  Most of the things that you do with child classes are possible with the parent DTO class, so let's take a look at what we can do with it.
 
 

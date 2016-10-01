@@ -1,21 +1,6 @@
 Welcome to the DTO wiki!
 
-# Installation
-
-Installation is best left to [Composer](https://getcomposer.org/). 
-
-Inside of `composer.json` specify the following (substitute a specific version number from [Packagist](https://packagist.org/packages/dto/dto) if necessary):
-
-```
-{
-  "require": {
-    "dto/dto": "dev-master"
-  }
-}
-```
-
-Or you can issue the command: `composer require dto/dto` and the latest stable version will be added to your `composer.json` file for you.
-
+Before you start, get the package installed by following the [Installation] instructions.
 
 # Getting Started
 
@@ -274,7 +259,7 @@ $book = new Book($my_book);
 // PHP Fatal error:  Uncaught exception 'Dto\Exceptions\InvalidLocationException'
 ```
 
-It's up to you whether or not your application needs this kind of behavior, but it's there if you want it.  You may even consider overriding the `handleException` method to implement your own logging or handling to achieve the exact behavior you want when building your DTOs.  See the page for [Custom Exception Handling](CustomExceptionHandling) for more information.
+It's up to you whether or not your application needs this kind of behavior, but it's there if you want it.  You may even consider overriding the `handleException` method to implement your own logging or handling to achieve the exact behavior you want when building your DTOs.  See the page for [Custom Exception Handling](Custom_Exception_Handling) for more information.
 
 --------------------
 
@@ -323,7 +308,7 @@ $book->hardcover = 'Strings are True';
 var_dump($book->hardcover); // bool(true)
 ```
 
-Why is "hardcover" boolean true?  For the same reason that "Forty Two" ended up as zero in the "pages" field: it was filtered according to the data type detected in the template.  In this case, the default value was a boolean, so the DTO assumes that all values for that property will be boolean values.  Read about [Mutators](BuiltInMutators) and [Supported Data Types](DataTypes) for more information.
+Why is "hardcover" boolean true?  For the same reason that "Forty Two" ended up as zero in the "pages" field: it was filtered according to the data type detected in the template.  In this case, the default value was a boolean, so the DTO assumes that all values for that property will be boolean values.  Read about [Mutators](Mutators) and [Supported Data Types](Data_Types) for more information.
 
 Strings are the most forgiving field, so you can set the book's title to whatever you want, within limits: you must set scalar values to scalar locations and arrays to array locations.  This preserves the structure of the DTO object.  If you try to set your book title to be an array, you will get an exception thrown. 
 
@@ -334,7 +319,7 @@ $book->title = ['ministry', 'of', 'silly', 'walks'];
 // PHP Fatal error:  Uncaught exception 'Dto\Exceptions\InvalidDataTypeException' with message 'Cannot write non-scalar value to scalar location ".title"'
 ```
 
-You can explicitly define the data type to be used for each property in the `$meta` array, including whether or not a field should allow null values.  See the page on [Meta Data](MetaData) for more information on getting specific with your data definitions.  
+You can explicitly define the data type to be used for each property in the `$meta` array, including whether or not a field should allow null values.  See the page on [Meta Data](Meta_Data) for more information on getting specific with your data definitions.  
 
 -------------------
 

@@ -1,6 +1,6 @@
-# Data Types
-
 The following data types are supported by the DTO $meta definitions.  The DTO class tries to help smooth over the PHP "wart" that is arrays: in PHP array are hashes with numeric keys, but when you convert them to JSON, you want them to be real arrays _without_ keys.
+
+## Scalar Types (Single Values)
 
 **Type** | **Description** | **JSON Example** 
 --------- | ------------- | -------------
@@ -8,8 +8,15 @@ The following data types are supported by the DTO $meta definitions.  The DTO cl
 `scalar` | Any string value | `"Bathtub"`
 `integer` | Any whole number without decimals | `42`
 `float` | any number, including decimals | `42.5`
+
+## Composite Types (Multi-value)
+
+**Type** | **Description** | **JSON Example** 
+--------- | ------------- | -------------
 `array` | A list of values | `["ant", "boy", "cat"]`
 `hash` | A set of key/value pairs | `{"fruit":"lemon"}`
+`dto` | References another DTO | `{"fruit":"lemon"}`
+
 
 -------------------
 

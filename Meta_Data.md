@@ -1,5 +1,4 @@
-# Meta Data
-
+Meta data in your DTO objects provides detailed definitions about what your data should look like.
 
 ## Verbose Equivalence 
 
@@ -14,7 +13,8 @@ class Book extends \Dto\Dto
     protected $template = [
         'title' => 'Default Title Here',
         'pages' => 0,
-        'hardcover' => true
+        'hardcover' => true,
+        'price' => 19.99
     ];
 }
 ```
@@ -40,6 +40,9 @@ class Book extends \Dto\Dto
         ],                           
         'hardcover' => [
             'type' => 'boolean'
+        ],
+        'hardcover' => [
+            'type' => 'float'
         ]
     ];
 }

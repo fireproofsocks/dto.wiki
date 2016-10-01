@@ -2,16 +2,16 @@
 
 - [Getting Started](Home)
 - [Data Types](DataTypes)
-- [Meta Data](MetaData)
-- [Child DTOs](ChildDtos)
+- [Meta Data](Meta_Data)
+- [Child DTOs](Child_DTOs)
 - [Ambiguous Hashes](Ambiguous)
 - [Nullable Properties](Nullable)
-- [Bare Bones Usage](BareBones)
+- [Bare Bones Usage](Bare_Bones)
 
 # Customization
 
-- [Custom Mutators](CustomMutators)
-- [Custom Data Types](CustomDataTypes)
-- [Custom Exception Handling](CustomExceptionHandling)
+- [Custom Mutators](Custom_Mutators)
+- [Custom Data Types](Custom_Data_Types)
+- [Custom Exception Handling](Custom_Exception_Handling)
 
 # [FAQ](FAQ)
