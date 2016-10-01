@@ -21,7 +21,7 @@ Or you can issue the command: `composer require dto/dto` and the latest stable v
 
 > Read through a few of the examples to get a handle on what a DTO is and does.  You'll be using them in no time!
 
-The most common scenario for using a DTO is when you define an object template with sensible defaults:
+The most common scenario for using a DTO is when you define an object template with sensible defaults.
 
 ```
 <?php
@@ -35,7 +35,9 @@ class Book extends \Dto\Dto
 }
 ```
 
-Now, when you instantiate an instance of your object, you will have all properties available and basic data-types enforced:
+> _We will use this Book example throughout this page._
+
+When you instantiate an instance of your object, you will have all properties available and basic data-types enforced:
 
 ```
 require_once 'vendor/autoload.php'; 
@@ -57,7 +59,7 @@ Array
 
 ## Updating Properties
 
-Cool!  By defining a sample array, you have a reusable object structure.  You can modify the properties on your object, just as you might expect.  You can use array notation or object notation, or you can even use the `set()` method.  Check out each variation:
+By defining a sample array, you have a reusable object structure.  You can modify the properties on your object, just as you might expect.  You can use array notation or object notation, or you can even use the `set()` method.  Check out each variation:
 
 
 ```
@@ -292,7 +294,9 @@ class Book extends \Dto\Dto
 }
 ```
 
-The DTO class will attempt to detect the appropriate data type for each property from the default value provided.  
+The DTO class will attempt to detect the appropriate data type for each property from the default value provided.
+
+> **A variable's data type is important,** specially when converting to JSON. Notice that string fields are quoted whereas integer and boolean fields are not.
 
 ```
 $book = new Book();
@@ -319,9 +323,9 @@ $book->hardcover = 'Strings are True';
 var_dump($book->hardcover); // bool(true)
 ```
 
-Why is "hardcover" boolean true?  For the same reason: it was filtered according to the data type detected in the template.  In this case, the default value was a boolean, so the DTO assumes that all values for that property will be boolean values.  Read about [Mutators](BuiltInMutators) and [Supported Data Types](DataTypes)for more information.
+Why is "hardcover" boolean true?  For the same reason that "Forty Two" ended up as zero in the "pages" field: it was filtered according to the data type detected in the template.  In this case, the default value was a boolean, so the DTO assumes that all values for that property will be boolean values.  Read about [Mutators](BuiltInMutators) and [Supported Data Types](DataTypes) for more information.
 
-Strings are the most forgiving field, so you can set the book's title to whatever you want.  However, there are limits: you must set scalar values to scalar locations and arrays to array locations.  This preserves the structure of the DTO object.  If you try to set your book title to be an array, you will get an exception thrown. 
+Strings are the most forgiving field, so you can set the book's title to whatever you want, within limits: you must set scalar values to scalar locations and arrays to array locations.  This preserves the structure of the DTO object.  If you try to set your book title to be an array, you will get an exception thrown. 
 
 ```
 $book->title = ['ministry', 'of', 'silly', 'walks'];
