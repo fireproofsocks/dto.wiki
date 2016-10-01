@@ -1,3 +1,5 @@
+[![Build Status](https://travis-ci.org/fireproofsocks/dto.svg?branch=master)](https://travis-ci.org/fireproofsocks/dto) [![codecov](https://codecov.io/gh/fireproofsocks/dto/branch/master/graph/badge.svg)](https://codecov.io/gh/fireproofsocks/dto)
+
 Welcome to the DTO wiki!
 
 Before you start, get the package installed by following the [Installation] instructions.

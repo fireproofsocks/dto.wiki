@@ -1,3 +1,5 @@
+# Data Types
+
 The following data types are supported by the DTO $meta definitions.  The DTO class tries to help smooth over the PHP "wart" that is arrays: in PHP array are hashes with numeric keys, but when you convert them to JSON, you want them to be real arrays _without_ keys.
 
 ## Scalar Types (Single Values)
@@ -6,8 +8,10 @@ The following data types are supported by the DTO $meta definitions.  The DTO cl
 --------- | ------------- | -------------
 `boolean` | A true or false value | `true`
 `scalar` | Any string value | `"Bathtub"`
+`string` | An alias for `scalar` | `"Bathtub"`
 `integer` | Any whole number without decimals | `42`
 `float` | any number, including decimals | `42.5`
+`unknown` | used internally during auto-detection when no meta is defined | "could be anything" 
 
 ## Composite Types (Multi-value)
 
@@ -21,6 +25,7 @@ The following data types are supported by the DTO $meta definitions.  The DTO cl
 -------------------
 
 ## Boolean
+
 
 ## Scalar
 
@@ -43,4 +48,4 @@ First: format the value in your views where it needs to be displayed as having 2
 
 Second: define your own custom data type.  You can store the value as a string (i.e. always quoted in JSON).  Defining a custom type mutator can do this for you.
 
-See [Defining Custom Data Types] for how to extend this list.
+See [Defining Custom Data Types](Custom_Data_Types) for how to extend this list.

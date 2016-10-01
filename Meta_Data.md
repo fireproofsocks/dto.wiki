@@ -33,7 +33,7 @@ class Book extends \Dto\Dto
     
     protected $meta = [
         'title' => [
-            'type' => 'scalar'                  // or string
+            'type' => 'unknown'                  // _almost_ the same as "string"
         ],
         'pages' => [
             'type' => 'integer'
@@ -47,6 +47,13 @@ class Book extends \Dto\Dto
     ];
 }
 ```
+ _* Some data omitted to highlight the "type" values_ 
+
+
+## Unknown Data Types
+
+If you're curious 
+See [Data Types](Data_Types).
 
 ## Meta Definitions Use Dot Notation
 
