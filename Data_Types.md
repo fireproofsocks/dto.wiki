@@ -11,7 +11,7 @@ The following data types are supported by the DTO $meta definitions.  The DTO cl
 `string` | An alias for `scalar` | `"Bathtub"`
 `integer` | Any whole number without decimals | `42`
 `float` | any number, including decimals | `42.5`
-`unknown` | used internally during auto-detection when no meta is defined | "could be anything" 
+`unknown` | used internally during auto-detection when no meta is defined. _Don't declare this!_ | "could be anything" 
 
 ## Composite Types (Multi-value)
 

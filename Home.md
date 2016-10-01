@@ -220,8 +220,25 @@ Array
 */
 ```
 
-The ability to ignore unwanted properties and "listen for" the ones you want can be extremely useful when consuming API responses are large database records that you only want a small portion of.
+## Forcing New Properties
 
+The ability to ignore unwanted properties and "listen for" the ones you want can be extremely useful when consuming API responses are large database records that you only want a small portion of -- it is the DTO's _raison d'etre_.  However, sometimes you need to bend the rules, and you can do that by using the `set()` method:
+
+```
+$book = new Book();
+$book->set('color, 'blue', true); // the 3rd argument forces the DTO to bypass all filters. 
+
+/*
+Outputs:
+Array
+(
+    [title] => Default Title Here
+    [pages] => 0
+    [hardcover] => 1
+    [color] => blue
+)
+*/
+```
 
 ## Getting Strict
 
@@ -323,10 +340,33 @@ $book->title = ['ministry', 'of', 'silly', 'walks'];
 
 You can explicitly define the data type to be used for each property in the `$meta` array, including whether or not a field should allow null values.  See the page on [Meta Data](Meta_Data) for more information on getting specific with your data definitions.  
 
+## Forcing Values
+
+We can bypass our restrictions on data types by using the `set()` method, just like we saw previously in the section on "Forcing New Properties".
+
+```
+$book = new Book();
+$book->set('pages, 'Forty Two', true); // the 3rd argument forces the DTO to bypass all filters.
+
+print_r($book->toArray());
+
+/*
+Outputs:
+Array
+(
+    [title] => Default Title Here
+    [pages] => Forty Two
+    [hardcover] => 1
+)
+*/
+```
+
+Be judicious in your use of this feature -- if you're using it a lot then perhaps you need to rethink your DTO definitions.
+
 -------------------
 
 # Next
 
-Is this making sense?  Learn about [Meta Data] to see how you can further refine your objects and their properties.
+Is this making sense?  Learn about [Meta Data](Meta_Data) to see how you can further refine your objects and their properties.
 
 Still not sure about DTOs?  Check out the [FAQ Page](FAQ) to clear up any questions you may have.
