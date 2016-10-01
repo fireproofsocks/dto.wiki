@@ -81,7 +81,27 @@ Array
 
 ## Setting Properties in Bulk
 
-You don't need to set properties one at a time.  You can throw an 
+You don't need to set properties one at a time.  You can pass an array to the object constructor to set properties:
+
+```
+$my_book = [
+    'title' => 'Don Quixote',
+    'pages' => '456',
+    'hardcover' => true,
+];
+
+$book = new Book($my_book);
+
+/*
+Outputs:
+Array
+(
+    [title] => Don Quixote
+    [pages] => 456
+    [hardcover] => 1
+)
+*/
+```
 
 ## Reading Properties
 
