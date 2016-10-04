@@ -56,3 +56,58 @@ class Book extends \Dto\Dto
 ## Meta Definitions Use Dot Notation
 
 DTOs work most easily when your objects have simple properties.  If your object template describes a deeper data structure, your meta data will need to use dot notation to reference the deeper data. 
+
+
+
+
+## The Root Position: "."
+
+The root position is special: it controls the base of the ArrayObject.  It is assumed that your root object defines a hash of key/value pairs, but you can also define it to be an array by referencing the "." position in your meta definitions:
+
+```
+class VocabularyDto extends \Dto\Dto
+{
+    protected $template = [
+    ];
+
+    protected $meta = [
+        '.' => [
+            'type' => 'array',
+            'values' => ['type' => 'string'],
+        ]
+    ];
+}
+
+$vocab = new VocabularyDto();
+
+$vocab[] = 'syzygy';
+$vocab[] = 'portent';
+$vocab[] = 'bifurcate';
+
+print_r($vocab->toArray());
+
+/*
+Outputs:
+Array
+(
+    [0] => syzygy
+    [1] => portent
+    [2] => bifurcate
+)
+*/
+```
+
+## Specifying Allowed Values in Arrays or Hashes
+
+In the previous example, array values were restricted to strings by defining a type under the array's "values" node:
+
+```
+// ... from protected $meta ...
+'key_name' => [
+    [
+        'type' => 'array',
+        'values' => ['type' => 'string']
+    ]
+]
+```
+

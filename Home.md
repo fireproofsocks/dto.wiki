@@ -12,7 +12,7 @@ The most common scenario for using a DTO is when you define an object template w
 
 ```
 <?php
-class Book extends \Dto\Dto
+class BookDto extends \Dto\Dto
 {
     protected $template = [
         'title' => 'Default Title Here',        // string
@@ -29,7 +29,7 @@ When you instantiate an instance of your object, you will have all properties av
 ```
 require_once 'vendor/autoload.php'; 
 
-$book = new Book();
+$book = new BookDto();
 print_r($book->toArray()); 
 /*
 Outputs:
@@ -50,7 +50,7 @@ By defining a sample array, you have a reusable object structure.  You can modif
 
 
 ```
-$book = new Book();
+$book = new BookDto();
 
 $book->title = 'Little Red Riding Hood';
 $book['pages'] = 42;
@@ -79,7 +79,7 @@ $my_book = [
     'hardcover' => true,
 ];
 
-$book = new Book($my_book);
+$book = new BookDto($my_book);
 
 /*
 Outputs:
@@ -104,12 +104,12 @@ var_dump($book->hardcover); // prints bool(false)
 
 ## Dumping Properties
 
-You have already seen the `toArray()` method in action, but you can also express your DTO as an object or as JSON using the `toObject()` or `toJson()` methods, respectively.
+The `toArray()` method you have already seen in action.  You can also express your DTO as an object or as JSON using the `toObject()` or `toJson()` methods, respectively.
 
 ### As Object
 
 ```
-$book = new Book();
+$book = new BookDto();
 
 print_r($book->toObject);
 
@@ -127,7 +127,7 @@ stdClass Object
 ### As JSON
 
 ```
-$book = new Book();
+$book = new BookDto();
 
 print_r($book->toJson());
 
@@ -140,7 +140,7 @@ Outputs:
 For simpler debugging, you can trigger the `JSON_PRETTY_PRINT` option by passing `true` to the `toJson()` method:
 
 ```
-$book = new Book();
+$book = new BookDto();
 
 print_r($book->toJson(true));
 
@@ -157,7 +157,7 @@ Outputs:
 
 ### Type Casting
 
-You can also use [type-casting](http://php.net/manual/en/language.types.type-juggling.php) to achieve the same result as `toArray()` in most cases:
+You can use [type-casting](http://php.net/manual/en/language.types.type-juggling.php) to achieve the same result as `toArray()` in most cases:
 
 ```
 print_r((array) $book);
@@ -181,7 +181,7 @@ This can get a bit trickier if you have deeply nested objects, but it's all beha
 What happens if you try to add some other property to your DTO that was not defined?  The DTO simply ignores all other attributes that were not defined in its template.
 
 ```
-$book = new Book();
+$book = new BookDto();
 
 $book->color = 'blue';
 
@@ -199,7 +199,7 @@ Array
 
 ```
 
-This behavior also applies when passing bulk attributes to the constructor: only properties defined in the template are picked up:
+The same behavior applies when passing bulk attributes to the constructor: only properties defined in the template are picked up:
 
 ```
 $my_book = [
@@ -225,7 +225,7 @@ Array
 The ability to ignore unwanted properties and "listen for" the ones you want can be extremely useful when consuming API responses are large database records that you only want a small portion of -- it is the DTO's _raison d'etre_.  However, sometimes you need to bend the rules, and you can do that by using the `set()` method:
 
 ```
-$book = new Book();
+$book = new BookDto();
 $book->set('color, 'blue', true); // the 3rd argument forces the DTO to bypass all filters. 
 
 /*
@@ -246,7 +246,7 @@ Sometimes, we don't want to simply ignore invalid properties being set on our ob
 
 ```
 <?php
-class Book extends \Dto\DtoStrict
+class BookDto extends \Dto\DtoStrict
 {
    // ... everything else the same...
 ```
@@ -254,7 +254,7 @@ class Book extends \Dto\DtoStrict
 Now if you attempt to set a property that has not been defined in your object template, an exception is thrown:
 
 ```
-$book = new Book();
+$book = new BookDto();
 
 $book->color = 'blue';
 
@@ -272,7 +272,7 @@ $my_book = [
     'color' => 'purple'
 ];
 
-$book = new Book($my_book);
+$book = new BookDto($my_book);
 
 // Throws this:
 // PHP Fatal error:  Uncaught exception 'Dto\Exceptions\InvalidLocationException'
@@ -288,7 +288,7 @@ Now that we've discussed object structure, let's look at data types a bit more c
 
 ```
 <?php
-class Book extends \Dto\Dto
+class BookDto extends \Dto\Dto
 {
     protected $template = [
         'title' => 'Default Title Here',
@@ -303,7 +303,7 @@ The DTO class will attempt to detect the appropriate data type for each property
 > **A variable's data type is important,** specially when converting to JSON. Notice that string fields are quoted whereas integer and boolean fields are not.
 
 ```
-$book = new Book();
+$book = new BookDto();
 
 $book->pages = 'Forty Two';
 
@@ -320,7 +320,7 @@ echo intval('99 Luftballons');  // 99  <-- Gotcha!
 We are allowed to set values to any property that exists in our DTO data template, but the values will be filtered according to its data type.  Take a look at the boolean "hardcover" field.
 
 ```
-$book = new Book();
+$book = new BookDto();
 
 $book->hardcover = 'Strings are True';
 
@@ -345,7 +345,7 @@ You can explicitly define the data type to be used for each property in the `$me
 We can bypass our restrictions on data types by using the `set()` method, just like we saw previously in the section on "Forcing New Properties".
 
 ```
-$book = new Book();
+$book = new BookDto();
 $book->set('pages, 'Forty Two', true); // the 3rd argument forces the DTO to bypass all filters.
 
 print_r($book->toArray());

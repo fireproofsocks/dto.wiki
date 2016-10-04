@@ -11,8 +11,7 @@ The following data types are supported by the DTO $meta definitions.  The DTO cl
 `string` | An alias for `scalar` | `"Bathtub"`
 `integer` | Any whole number without decimals | `42`
 `float` | any number, including decimals | `42.5`
-`unknown` | used internally during auto-detection when no meta is defined. _Don't declare this!_ | "could be anything" 
-
+ 
 ## Composite Types (Multi-value)
 
 **Type** | **Description** | **JSON Example** 
@@ -21,6 +20,10 @@ The following data types are supported by the DTO $meta definitions.  The DTO cl
 `hash` | A set of key/value pairs | `{"fruit":"lemon"}`
 `dto` | References another DTO | `{"fruit":"lemon"}`
 
+## Unknown Type 
+
+There is one more data type that gets used internally when a data template uses a null default value, but has no meta data: type "unknown".  In the case of a null value in your data template, it's impossible for PHP to tell if you meant for that property to hold a single value or a composite value (like an array), so the auto-detection process falls back to an "unknown" data type, which is essentially a free-for-all pass-thru: any data is allowed.
+ 
 
 -------------------
 

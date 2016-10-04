@@ -6,12 +6,17 @@
 - [Child DTOs](Child_DTOs)
 - [Ambiguous Hashes](Ambiguous)
 - [Nullable Properties](Nullable)
-- [Bare Bones Usage](Bare_Bones)
+- [Arrays vs Hashes](ArraysVsHashes)
+
 
 # Customization
 
 - [Custom Mutators](Custom_Mutators)
 - [Custom Data Types](Custom_Data_Types)
 - [Custom Exception Handling](Custom_Exception_Handling)
+
+# More
+
+- [Bare Bones Usage](Bare_Bones)
 
 # [FAQ](FAQ)
