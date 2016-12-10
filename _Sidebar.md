@@ -7,6 +7,7 @@
 - [Ambiguous Hashes](Ambiguous)
 - [Nullable Properties](Nullable)
 - [Arrays vs Hashes](ArraysVsHashes)
+- [Result Set](ResultSet)
 
 
 # Customization
