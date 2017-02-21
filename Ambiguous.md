@@ -1,25 +1,24 @@
-# Ambiguous Hashes
+# Ambiguous Objects
 
-Sometimes we don't know exactly which properties our object will have.  It may seem antithetical to the DTO's purpose of normalizing object structure, but there are plenty of real-world scenarios where our data structure cannot be defined ahead of time.
+Sometimes we don't know exactly which properties our object will have.  It may seem antithetical to the DTO's purpose of 
+normalizing object structure, but there are plenty of scenarios where our data structure cannot be defined ahead of time.
 
 Consider an example of a blog post that may have an arbitrary number of custom fields (think WordPress):
 
 ```
 class BlogPostDto extends \Dto\Dto
 {
-    protected $template = [
-        'title' => '',
-        'content' => '',
-        'custom_fields' => []
-    ];
-
-    protected $meta = [
-        'title' => ['type' => 'string'],
-        'content' => ['type' => 'string'],
-        'custom_fields' => [
-            'type' => 'hash',
-            'values' => ['type' => 'string']
-        ]
+    protected $schema = [
+        'type' => 'object',
+        'properties' => [
+            'title' => ['type' => 'string'],
+            'content' => ['type' => 'string'],
+            'custom_fields' => [
+                'type' => 'object',
+                'additionalProperties' => ['type' => 'string']
+            ]
+        ],
+        
     ];
 }
 

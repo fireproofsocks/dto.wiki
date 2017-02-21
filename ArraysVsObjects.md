@@ -1,36 +1,29 @@
-# Arrays vs. Hashes
+# Arrays vs. Objects
 
-PHP's array implementation is not the same as in many other languages: in PHP, arrays are associative arrays (i.e. hashes) with consecutive integer keys.  `print_r()` illuminates this fundamental reality:
+When working with DTOs, we need to confront PHP's implementation of arrays (or more specifically, its lack thereof). 
+When JSON Schema (or Javascript in general) refers to an object, it is referring to a data structure with keys and 
+values.  In PHP, however, such a data structure might be an object or an associative array.  
+ 
+In Javascript, an array is an ordered list.  PHP, however, does not support true arrays -- instead it uses 
+objects with numeric keys, and some workarounds are required to work around this limitation.
+ 
+DTOs stick to Javascript's nomenclature and DTOs will enforce the proper restrictions so that data can be properly 
+represented as JSON data.  How you interact with with a DTO depends on what kind of data it is storing.
 
-```
-$x = ['a', 'b', 'c'];
-print_r($x);
-
-// Outputs:
-Array
-(
-    [0] => a
-    [1] => b
-    [2] => c
-)
-```
-
-This can be a problem when you are trying to create JSON responses because Javascript _does_ support true arrays.  The DTO class helps "remove the warts" and enforce a distinction between a true array (where there shouldn't be a key) and a hash.  This helps to avoid problems anywhere downstream that might need to parse the JSON that the DTO generates.
 
 ## Defining an Array
 
-Any node in your DTO definition can desribe an array, including the root node.  Here is an example of an array of strings:
+Any node in your DTO definition can describe an array, including the root node.  Here is an example of an array of 
+strings:
 
-```
+```php
+<?php 
 class VocabularyDto extends \Dto\Dto
 {
-    protected $template = [
-    ];
-
-    protected $meta = [
-        '.' => [
-            'type' => 'array',
-            'values' => ['type' => 'string'],
+    protected $schema = [
+        'type' => 'array',
+        'items' => [
+            'type' => 'string'
         ]
     ];
 }
@@ -51,6 +44,9 @@ Outputs:
     "bifurcate"
 ]
 */
+
+// Use array notation
+print $vocab[2]; // prints bifurcate
 ```
 
 The output is in JSON to highlight the fact that square bracket notation is used -- all keys are stripped from the array.  We would get the exact same result, even if we had tried to pass our DTO with keys in our array:
@@ -68,42 +64,6 @@ Outputs:
     "syzygy",
     "portent",
     "bifurcate"
-]
-*/
-```
-
-## Filtering Array Values
-
-You can restrict the values allowed inside your array.  In this example, only booleans are allowed, so all incoming values will be converted to their boolean equivalents.  The output is shown in JSON for clarity.
-
-```
-class BytesDto extends \Dto\Dto
-{
-    protected $template = [];
-
-    protected $meta = [
-        '.' => [
-            'type' => 'array',
-            'values' => ['type' => 'boolean'],
-        ]
-    ];
-}
-
-$bytes = new BytesDto();
-$bytes[] = 'Truthy Value';
-$bytes[] = 1;
-$bytes[] = 0;
-$bytes[] = true;
-
-print $bytes->toJson(true);
-
-/*
-Outputs:
-[
-    true,
-    true,
-    false,
-    true
 ]
 */
 ```
@@ -149,7 +109,7 @@ $bytes[999] = false; // PHP Fatal error:  Uncaught exception 'Dto\Exceptions\Inv
 ```
 
 
-## Hashes
+## Objects
 
 A.k.a. associative arrays.  Although PHP doesn't have a language construct that distinguishes a hash from an array (unlike Javascript with its `[]` vs `{}` symbols), the DTO classes do allow for this distinction by defining the "type" of the index.  
 

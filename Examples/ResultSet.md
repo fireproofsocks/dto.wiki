@@ -10,25 +10,20 @@ we will use one DTO to describe a single result and another DTO to describe the 
 Let's start with the DTO that describes a single record, in this example a product:
 
 ```
-namespace MyApp\Dto;
-
 class ProductDto extends \Dto\Dto
 {
-    protected $template = [
-        'sku' => '',
-        'name' => '',
-        'price' => 0.0
-    ];
-
-    protected $meta = [
-        'sku' => [
-            'type' => 'string'
-        ],
-        'name' => [
-            'type' => 'string'
-        ],
-        'price' => [
-            'type' => 'float'
+    protected $schema = [
+        'type' => 'object',
+        'properties' => [
+            'sku' => [
+                'type' => 'string'
+            ],
+            'name' => [
+                'type' => 'string'
+            ],
+            'price' => [
+                'type' => 'number'
+            ]
         ]
     ];
 }
@@ -39,8 +34,6 @@ class ProductDto extends \Dto\Dto
 Next, we want to define a collection of these objects.  It ends up being an array where each member must be an instance of a specific DTO.
 
 ```
-namespace MyApp\Dto;
-
 class ProductCollectionDto extends \Dto\Dto
 {
     protected $template = [];
