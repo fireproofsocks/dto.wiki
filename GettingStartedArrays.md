@@ -66,9 +66,11 @@ array(2) {
 And furthermore, we can no longer treat the data as an object -- we cannot set arbitrary properties on it. 
 
 ```php
+<?php
 $dto->whaaat = 'Nice try.';
 // Exception is thrown!
 // Dto\Exceptions\InvalidDataTypeException: Properties cannot be set on arrays.
+?>
 ```
 
 See the [Arrays] page for more options for working with arrays, including how to limit the number of items they can 

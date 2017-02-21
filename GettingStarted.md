@@ -68,13 +68,13 @@ $obj->last_name = 'Ghandi';
 $obj->birth_year = 1869;
 
 $dto = new Dto($obj);
-
 ?>
 ```
 
 In either case, the DTO stores the same data.
 
-```
+```php
+<?php
 // Get individual properties:
 print $dto->first_name; // Mahatma
 print $dto->last_name; // Ghandi
@@ -90,6 +90,7 @@ Array
     [last_name] => Ghandi
     [birth_year] => 1869
 )
+?>
 ```
 
 At this point, however, we're not any better off that using a simple associative array or stdClass object:

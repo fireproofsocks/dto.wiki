@@ -227,4 +227,16 @@ $dto[] = 'BOOM';
 
 ## uniqueItems
 
-If true, entering a non-unique item to the array will cause an exception.
+If true, entering a non-unique item into the array will cause an exception.
+
+```php
+$schema = [
+    'type' => 'array',
+    'uniqueItems' => true
+];
+
+$dto = new Dto([], $schema);
+$dto[] = 'one';
+$dto[] = 'two';
+$dto[] = 'one'; // BOOM!
+```

@@ -1,9 +1,7 @@
 # Object
 
 - type: object
-- additionalProperties
-- patternProperties
-- required
+
 
 
 ```php
@@ -19,3 +17,13 @@ class MyObject
 }
 ?>
 ```
+
+## minProperties
+
+## maxProperties
+
+## additionalProperties
+
+## patternProperties
+
+## required
