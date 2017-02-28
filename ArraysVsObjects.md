@@ -10,6 +10,14 @@ objects with numeric keys, and some workarounds are required to work around this
 DTOs stick to Javascript's nomenclature and DTOs will enforce the proper restrictions so that data can be properly 
 represented as JSON data.  How you interact with with a DTO depends on what kind of data it is storing.
 
+As much as possible, you should access arrays using array notation and objects using object notation.
+
+## Cosmetic Output
+
+When you use the DTO's output methods `toArray()` or `toObject()`, you are viewing the data in a 
+PHP-specific way: either in array notation or in object notation.  Because PHP does not have true arrays, the 
+distinction here is merely cosmetic.  `toJson()` gives a more "honest" window into how the data is actually stored.  
+
 
 ## Defining an Array
 
@@ -43,6 +51,7 @@ Outputs:
     "portent",
     "bifurcate"
 ]
+// There are no keys! It's a REAL array!
 */
 
 // Use array notation
@@ -55,7 +64,7 @@ The output is in JSON to highlight the fact that square bracket notation is used
 $vocab = new VocabularyDto([
     's' => 'syzygy',
     'p' => 'portent',
-    'b' => 'bifurcate'
+    123 => 'bifurcate'
 ]);
 
 /*
@@ -108,66 +117,4 @@ $bytes[] = false;
 $bytes[999] = false; // PHP Fatal error:  Uncaught exception 'Dto\Exceptions\InvalidLocationException' 
 ```
 
-
-## Objects
-
-A.k.a. associative arrays.  Although PHP doesn't have a language construct that distinguishes a hash from an array (unlike Javascript with its `[]` vs `{}` symbols), the DTO classes do allow for this distinction by defining the "type" of the index.  
-
-Usually, it will be immediately obvious from your data template whether or not a particular node is intended as a hash because it will have keys and default data.  Hash members can be accessed via object or array notation
-
-```
-class PersonDto extends \Dto\Dto
-{
-    protected $template = [
-        'name' => '',
-        'address' => [
-            'city' => '',
-            'state' => ''
-        ]
-    ];
-
-}
-
-$person = new PersonDto();
-
-$person->address->city = 'Somewhereville';
-$person['address']['state'] = 'XX';
-```
-
-Hash nodes inside your template data are treated internally as another DTO instance.  Consider the placement of the `toArray()` method:
-
-```
-$person = new PersonDto();
-
-$person->address->city = 'Somewhereville';
-$person['address']['state'] = 'XX';
-
-print_r($person->address->toArray());
-
-/*
-Outputs:
-Array
-(
-    [city] => Somewhereville
-    [state] => XX
-)
-*/
-```
-
 If you need to arbitrarily add keys to your hash, consider using the [Ambiguous](Ambiguous) attribute in your definition.
-
-## DTOs
-
-DTOs are can take the place of either hashes or arrays: use type=dto in your meta definitions.
-
-```
-  protected $meta = [
-        'phone' => [
-            'type' => 'dto',
-            'class' => 'MyProject\Dto\PhoneDto',
-        ]
-    ];
-
-```
-
-See [Child DTOs](Child_DTOs) for more examples of referencing other DTOs in a DTO schema.
