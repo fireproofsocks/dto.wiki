@@ -2,9 +2,11 @@
 
 Welcome to the DTO wiki!
 
+## Installation
+
 Before you start, get the package installed by following the [Installation] instructions.
 
-# Getting Started
+## Getting Started
 
 > Read through a few of the examples to get a handle on what a DTO is and does.  You'll be using them in no time!
 
