@@ -5,10 +5,15 @@
 - [Data Types](Data_Types)
 - [Ambiguous Hashes](Ambiguous)
 - [Nullable Properties](Nullable)
-- [Arrays vs Hashes](ArraysVsHashes)
+- [Arrays vs Objects](ArraysVsObjects)
 - [Result Set](ResultSet)
 
 # Example Use Cases
+
+- [Email](Email)
+- [Recursive Data](RecursiveData)
+
+# Data Types
 
 - [Null](Null)
 - [Boolean](Boolean)
@@ -18,6 +23,5 @@
 - [Array](Array)
 - [Object](Object)
 
-- [Email](Email)
 
 # [FAQ](FAQ)
