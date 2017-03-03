@@ -73,4 +73,4 @@ print $dto->y; // 456
 ```
 
 
-For more information on other [data types](Data_Types.md), see which options are available to you for each. 
+For more information on other [data types](Data_Types), see which options are available to you for each. 

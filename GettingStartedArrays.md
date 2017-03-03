@@ -79,4 +79,4 @@ store.
 
 ## Next: Scalars
 
-[Getting Started: Scalars](GettingStartedScalars.md)
+[Getting Started: Scalars](GettingStartedScalars)
