@@ -6,11 +6,12 @@
 - [Ambiguous Hashes](Ambiguous)
 - [Nullable Properties](Nullable)
 - [Arrays vs Objects](ArraysVsObjects)
-- [Result Set](ResultSet)
+- [API](API)
 
 # Example Use Cases
 
 - [Email](Email)
+- [Result Set](ResultSet)
 - [Recursive Data](RecursiveData)
 
 # Data Types

@@ -22,6 +22,16 @@ print $dto[0]; // Anything
 print_r($dto->toArray());
 ?>
 ```
+---------------
+
+## Methods
+
+DTOs have a few methods that are especially useful for Arrays:
+
+- `append($value)` -- appends a value to the end of an array
+- `forget($index)` -- unsets a value from the given $index (or key)
+- `exists($index)` -- checks if the given index exists
+
 
 ---------------
 

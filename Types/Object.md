@@ -2,8 +2,6 @@
 
 - type: object
 
-
-
 ```php
 <?php 
 class MyObject
@@ -17,6 +15,16 @@ class MyObject
 }
 ?>
 ```
+---------------
+
+## Methods
+
+DTOs have a few methods that are useful for Objects:
+
+- `forget($index)` -- unsets a value from the given key
+- `exists($index)` -- checks if the given key exists
+
+---------------
 
 ## minProperties
 
