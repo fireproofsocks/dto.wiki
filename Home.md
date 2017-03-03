@@ -10,8 +10,6 @@ Before you start, get the package installed by following the [Installation] inst
 
 > Read through a few of the examples to get a handle on what a DTO is and does.  You'll be using them in no time!
 
-- [Getting Started: Objects](GettingStarted.md)
-- [Getting Started: Array](GettingStartedArrays.md)
-- [Getting Started: Scalars](GettingStartedScalars.md)
-
-## Examples
+- [Getting Started: Objects](GettingStarted)
+- [Getting Started: Array](GettingStartedArrays)
+- [Getting Started: Scalars](GettingStartedScalars)

@@ -117,4 +117,4 @@ $bytes[] = false;
 $bytes[999] = false; // PHP Fatal error:  Uncaught exception 'Dto\Exceptions\InvalidLocationException' 
 ```
 
-If you need to arbitrarily add keys to your hash, consider using the [Ambiguous](Ambiguous) attribute in your definition.
+If you need to arbitrarily add keys to your object, look into [Ambiguous Objects](Ambiguous).
