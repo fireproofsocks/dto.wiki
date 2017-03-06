@@ -29,4 +29,4 @@ the highlights.
 
 ## null
 
-_Everything type-cast to null becomes null._
+_Everything type-cast to null becomes null.
