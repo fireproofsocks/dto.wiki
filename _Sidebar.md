@@ -13,8 +13,8 @@
 - [Email](Email)
 - [Result Set](ResultSet)
 - [Recursive Data](RecursiveData)
-- [oneOf]
-- [anyOf]
+- [oneOf](oneOf)
+- [anyOf](anyOf)
 
 # Data Types
 
@@ -25,7 +25,7 @@
 - [Number](Number)
 - [Array](Array)
 - [Object](Object)
-- [Enum]
+- [Enum](Enum)
 
 
 # [FAQ](FAQ)

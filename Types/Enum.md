@@ -56,4 +56,4 @@ $selection->hydrate('D');
 
 The "enum" values are not limited to scalars: they can be any combination of values - arrays, objects, numbers, etc. 
 The important thing is that the values passed to the DTO must match the values defined in the "enum" array _exactly_.
-If you need greater flexibility, take a look at the [oneOf] keyword and how it can define options.
+If you need greater flexibility, take a look at the [oneOf](oneOf) keyword and how it can define options.
