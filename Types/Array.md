@@ -24,7 +24,7 @@ print_r($dto->toArray());
 ```
 ---------------
 
-## Methods
+## API Methods
 
 DTOs have a few methods that are especially useful for Arrays:
 

@@ -31,3 +31,24 @@ address is active or whether the hostname exists.
 
 
 See the page on [String] types for more information on types of strings.
+
+
+## Alternatives
+
+You can also use the "pattern" keyword to use your own regular expression.  This might be useful if you want to 
+filter email addresses to be only from a certain domain.  Consider this schema:
+
+```php
+<?php
+class EmailRestricted extends \Dto\Dto
+{
+    protected $schema = [
+        'type' => 'string',
+        'format' => 'email',
+        'pattern' => '@mydomain\.com$',
+    ];
+}
+```
+
+This more restrictive schema will require not only that input is a valid email address, the "pattern" regex will 
+check that it matches a specific domain.
