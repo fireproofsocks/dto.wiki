@@ -51,4 +51,4 @@ class EmailRestricted extends \Dto\Dto
 ```
 
 This more restrictive schema will require not only that input is a valid email address, the "pattern" regex will 
-check that it matches a specific domain.
+check that it matches a specific domain.  See the [String](String) page for more examples of regex patterns.

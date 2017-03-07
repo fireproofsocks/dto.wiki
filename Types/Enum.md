@@ -20,7 +20,8 @@ Keep in mind that if null is not allowed, then you must pass the value to the co
 
 ```php
 <?php
-// Uh oh: InvalidEnumException -- Value not allowed in "enum" because the constructor uses null by default.
+// Uh oh: InvalidEnumException -- Value not allowed in "enum"
+// because the constructor uses null by default.
 $selection = new Selection();
 ```
 
