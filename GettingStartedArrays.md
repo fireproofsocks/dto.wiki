@@ -73,7 +73,7 @@ $dto->whaaat = 'Nice try.';
 ?>
 ```
 
-See the [Arrays] page for more options for working with arrays, including how to limit the number of items they can 
+See the [Array](Array) page for more options for working with arrays, including how to limit the number of items they can 
 store.
 
 
