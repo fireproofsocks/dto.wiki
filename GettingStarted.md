@@ -220,7 +220,7 @@ $dto->twitter_screen_name = 'Or add new properties where-ever I want';
 ```
 
 Aha!  Now we can't add any old random property to the object.  You can go even further to allow some properties and 
-disallow others -- see the [Object] page for more details.
+disallow others -- see the [Object](Object) page for more details.
 
 What effect does the `required` array have?  It means we need to pass all required fields to the constructor. 
 
