@@ -18,7 +18,7 @@ $x = new SomeObject();
 ## Using DTOs to define a Scalar
 
 We can set the "type" parameter in our schema to "string" to limit our DTO to hold only strings.  See [Data Types]
-(Data_Types.md) for all supported data types.
+(Data_Types) for all supported data types.
 
 ```php
 <?php
