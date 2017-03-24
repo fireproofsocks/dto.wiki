@@ -316,7 +316,7 @@ function sayHello(Person $person)
 }
 ```
 
-See [Objects] for more information on working with objects.  [Getting] and [Setting] to learn about the particulars 
+See [Objects](Object) for more information on working with objects.  [Getting] and [Setting] to learn about the particulars 
 of interacting with objects.
 
 
