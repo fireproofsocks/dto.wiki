@@ -1,4 +1,4 @@
-# JSON API
+# JSON Schema
 
 ## Basic
 
