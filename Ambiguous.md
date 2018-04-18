@@ -19,7 +19,9 @@ class BlogPostDto extends \Dto\Dto
                 'additionalProperties' => ['type' => 'string']
             ]
         ],
-        
+        'default' => [
+             'custom_fields' => []
+        ]
     ];
 }
 
@@ -44,6 +46,7 @@ Array
 )
 */
 ```
+It is important to define the `default` property in your schema when attempting to use nested objects, otherwise you will hit an error when property chaining, e.g. `Dto\Exceptions\InvalidKeyException: The key "custom_fields" does not exist in this DTO`
 
 The `additionalProperties` keyword can be set to `false` to disallow any additional properties entirely.
 
