@@ -10,13 +10,13 @@ objects with numeric keys, and some workarounds are required to work around this
 DTOs stick to Javascript's nomenclature and DTOs will enforce the proper restrictions so that data can be properly 
 represented as JSON data.  How you interact with with a DTO depends on what kind of data it is storing.
 
-As much as possible, you should access arrays using array notation and objects using object notation.
+**The takeaway: whenever possible, you should access arrays using array notation and objects using object notation.**
 
 ## Cosmetic Output
 
 When you use the DTO's output methods `toArray()` or `toObject()`, you are viewing the data in a 
 PHP-specific way: either in array notation or in object notation.  Because PHP does not have true arrays, the 
-distinction here is merely cosmetic.  `toJson()` gives a more "honest" window into how the data is actually stored.  
+distinction here is merely cosmetic -- it's a "view" of the data.  `toJson()` gives a more "honest" window into how the data is actually stored.  
 
 
 ## Defining an Array
