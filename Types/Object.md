@@ -43,7 +43,44 @@ pre-defined properties, or if additional properties must be restricted to a cert
 ## patternProperties
 
 Use this keyword if you don't know all possible properties ahead of time and you need to restrict the properties 
-using a regular expression.
+using a regular expression.  This keyword allows for some advanced schemas where you can use regular expressions to associate keys to specific sub-schemas.  
+
+```
+class Example extends Dto
+{
+    protected $schema = [
+        'type' => 'object',
+        'properties' => [
+            'description' => ['type' => 'string'],
+            'map' => [
+                'type' => 'object',
+                // Maps x_id to y_id (both integers)
+                'patternProperties' => [
+                    '\d' => [
+                        'type' => 'integer'
+                    ]
+                ],
+                'additionalProperties' => false
+            ]
+        ],
+        'default' => [
+            'description' => '',
+            'map' => []
+        ]
+    ];
+}
+```
+Now your object will allow only integer keys inside its "map".  Trying to set string keys will cause an exception to be thrown.
+
+```php
+$dto = new Example();
+$dto->map->{4} = 34;
+$dto->map->{7} = 12;
+// InvalidKeyException: Key not allowed by "properties", "patternProperties", or "additionalProperties": foo
+$dto->map->foo = 'bar'; 
+```
+
+See [this page](https://spacetelescope.github.io/understanding-json-schema/reference/object.html) for some examples of how this can be used.
 
 ## required
 
