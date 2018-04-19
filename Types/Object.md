@@ -70,7 +70,7 @@ class Example extends Dto
     ];
 }
 ```
-Now your object will allow only integer keys inside its "map".  Trying to set string keys will cause an exception to be thrown.
+Now your object will allow only integer keys inside its "map".  Trying to set string keys will cause an exception to be thrown.  Remember: any time you rely on nested objects it's a good idea to include a starting value in the DTO's `default` definition so that key exists.
 
 ```php
 $dto = new Example();
@@ -84,4 +84,6 @@ See [this page](https://spacetelescope.github.io/understanding-json-schema/refer
 
 ## required
 
-Use this keyword to list an array of properties that your object must have.
+Use this keyword to list an array of properties that your object must have.  
+
+> **BE CAREFUL:** if your DTO has required properties, you must either provide sensible defaults using the `default` keyword or you must always instantiate your objects with the required fields included.
