@@ -4,7 +4,7 @@ Welcome to the DTO wiki!
 
 ## Installation
 
-Before you start, get the package installed by following the [Installation] instructions.
+Before you start, get the package installed by following the [Installation](Installation.md) instructions.
 
 ## Getting Started
 
